@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>METZZ ADMIN FT - OFFICIAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* GLOBAL */
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #020408);
+            font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* TAB NAVIGATION */
+        .tab-container {
+            max-width: 950px;
+            margin: 0 auto 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff3b6f;
+            color: #ff88aa;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff3b6f, #ff8c42);
+            color: white;
+            border-color: #ffccaa;
+            box-shadow: 0 0 15px rgba(255,60,100,0.5);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255,60,100,0.3);
+            border-color: #ffaa77;
+        }
+
+        /* konten tab */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* ========= PAYMENT STYLE (KODE 1) ========= */
+        .payment-container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 56px;
+            border: 1px solid rgba(255, 50, 120, 0.6);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.8), 0 0 20px rgba(255, 0, 100, 0.4);
+            overflow: hidden;
+            padding: 28px 22px 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFB347, #FF3B6F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #aaaaff;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            border-top: 1px dashed #ff3b6f;
+            display: inline-block;
+            padding-top: 6px;
+        }
+
+        .qr-section {
+            background: white;
+            padding: 20px;
+            border-radius: 42px;
+            text-align: center;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .qr-title {
+            font-weight: bold;
+            color: #1e2a3a;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .qr-image-container {
+            background: #f5f5f5;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 32px;
+            border: 2px solid #ff3b6f;
+            overflow: hidden;
+        }
+
+        .qr-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .btn-download {
+            margin-top: 12px;
+            background: linear-gradient(135deg, #ff3b6f, #ff8c42);
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-download:active {
+            transform: scale(0.96);
+        }
+
+        .instruction {
+            background: #00000088;
+            padding: 12px;
+            border-radius: 28px;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #ffccaa;
+        }
+
+        .payment-card {
+            background: #07121ecc;
+            border-radius: 36px;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            border-left: 5px solid #ffaa33;
+            text-align: center;
+        }
+
+        .payment-label {
+            color: #ffb347;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .payment-number {
+            font-family: monospace;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            background: black;
+            padding: 12px 20px;
+            border-radius: 60px;
+            color: #00ffcc;
+            word-break: break-all;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .copy-btn {
+            background: #ff3b6f;
+            border: none;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.96);
+            background: #ff1e55;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: #ff88aa;
+            background: #00000066;
+            padding: 10px;
+            border-radius: 60px;
+        }
+
+        /* ========= RULES STYLE (KODE 2 - KERAJAAN) ========= */
+        .royal-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(10, 5, 8, 0.85);
+            backdrop-filter: blur(6px);
+            border-radius: 64px 32px 64px 32px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.3);
+            overflow: hidden;
+            padding: 30px 28px 45px;
+            position: relative;
+        }
+
+        .corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-style: solid;
+            border-color: #d4af37;
+            opacity: 0.6;
+        }
+        .corner-tl { top: 15px; left: 15px; border-top-width: 3px; border-left-width: 3px; border-right: none; border-bottom: none; }
+        .corner-tr { top: 15px; right: 15px; border-top-width: 3px; border-right-width: 3px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 15px; left: 15px; border-bottom-width: 3px; border-left-width: 3px; border-top: none; border-right: none; }
+        .corner-br { bottom: 15px; right: 15px; border-bottom-width: 3px; border-right-width: 3px; border-top: none; border-left: none; }
+
+        .royal-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 20px;
+        }
+        .royal-header h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #F3E5AB, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+        }
+        .royal-header h2 {
+            font-size: 0.9rem;
+            color: #eecb8b;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .royal-seal {
+            font-size: 2rem;
+            margin: 8px 0;
+            letter-spacing: 8px;
+        }
+        .warning-top {
+            background: linear-gradient(135deg, #2a1610, #1f0c08);
+            border-left: 6px solid #d4af37;
+            padding: 14px 18px;
+            border-radius: 28px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 28px;
+            color: #ffdd99;
+        }
+        .rules-card {
+            background: rgba(25, 15, 12, 0.8);
+            border-radius: 32px;
+            padding: 20px 24px;
+            margin-bottom: 25px;
+            border-left: 8px solid #d4af37;
+        }
+        .rules-card h3 {
+            font-size: 1.5rem;
+            color: #e9c27c;
+            font-family: 'Georgia', serif;
+            border-bottom: 1px dashed #d4af37;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .rules-card ul, .rules-card p {
+            margin-left: 22px;
+            margin-top: 10px;
+            line-height: 1.65;
+            color: #f7e5c2;
+        }
+        .rules-card li { margin-bottom: 8px; }
+        .highlight { color: #ffc485; font-weight: bold; }
+        .code-block {
+            background: #0f0a08cc;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 10px 0;
+            border: 1px solid #d4af3766;
+        }
+        .badge {
+            background: #b8860b;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #1a0f0a;
+            font-weight: bold;
+        }
+        .footer-royal {
+            text-align: center;
+            background: #0d0806aa;
+            border-radius: 32px;
+            padding: 16px;
+            color: #e9c27c;
+            margin-top: 20px;
+            border-top: 1px solid #d4af37;
+        }
+
+        @media (max-width: 600px) {
+            .royal-header h1 { font-size: 1.8rem; }
+            .rules-card h3 { font-size: 1.2rem; }
+            .payment-number { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TAB BUTTONS -->
+<div class="tab-container">
+    <button class="tab-btn active" data-tab="payment">💸 PAYMENT DANA</button>
+    <button class="tab-btn" data-tab="rules">👑 RULES KERAJAAN</button>
+</div>
+
+<!-- TAB PAYMENT (KODE 1) -->
+<div id="payment" class="tab-content active-tab">
+    <div class="payment-container">
+        <div class="header">
+            <h1>💸 METZZ ADMIN FT 💸</h1>
+            <p>PAYMENT CENTER • FAST RESPON • NO TOLERANSI</p>
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-title">📱 SCAN QRIS DANA</div>
+            <div class="qr-image-container" id="qrContainer">
+                <img id="qrImage" src="buyerrefz.jpg" alt="QR Code DANA" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div style=\'padding:20px;text-align:center;color:red;\'>⚠️ GAMBAR buyerrefz.jpg TIDAK DITEMUKAN ⚠️<br>Letakkan file di folder yang sama</div>';">
+            </div>
+            <button class="btn-download" id="downloadQrBtn">📥 DOWNLOAD QR</button>
+            <div class="instruction">🟢 Scan QR diatas atau transfer ke nomor DANA dibawah</div>
+        </div>
+
+        <div class="payment-card">
+            <div class="payment-label">📲 DANA</div>
+            <div class="payment-number">0896 8199 1158</div>
+            <button class="copy-btn" onclick="copyText('089681991158')">📋 SALIN NOMOR</button>
+        </div>
+
+        <div class="footer-note">
+            ⚡ SETELAH TRANSFER, WAJIB SS BUKTI + KIRIM KE ADMIN ⚡<br>
+            *TF LEBIH ANGGAP SEDEKAH AJA* • NO DRAMA
+        </div>
+    </div>
+</div>
+
+<!-- TAB RULES KERAJAAN (KODE 2) -->
+<div id="rules" class="tab-content">
+    <div class="royal-container" style="position: relative;">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+
+        <div class="royal-header">
+            <div class="royal-seal">👑 ⚔️ 🛡️</div>
+            <h1>METZZ ADMIN FT</h1>
+            <h2>~ KERAJAAN RULES ~</h2>
+            <div class="royal-seal" style="font-size:1rem;">✧༺༻✧</div>
+        </div>
+
+        <div class="warning-top">⚠️ *BUDAYAKAN BACA* ⚠️<br>⁠‼️00 jika akun level 25 ke bawah‼️<br>*(NGGK SS 00)* ❗</div>
+
+        <div class="rules-card"><h3>🎮 OPEN ROOM</h3><ul><li>ROAM CRAZY STORE</li><li>CEES ELITE (DIS)</li></ul><p class="code-block">RULES NEW MEMBUAT RUM ❗❗💯</p><p>*ALL NO REFF*</p></div>
+        <div class="rules-card"><h3>⚙️ SETTINGAN KERAJAAN</h3><ul><li>HEADSHOT <span class="highlight">OFF</span></li><li>PENALTY KELUAR P <span class="highlight">OFF</span></li><li>ZONA LOOT TIER ON/OFF (BOLEH)</li><li>PAKAIAN MUSUH <span class="highlight">OFF</span></li><li>❌ DAMAGE SAAT JATUH <span class="highlight">ON</span></li><li>❌ AMMO TERBATAS <span class="highlight">OFF</span></li><li>❌ AIR DROP <span class="highlight">OFF</span></li><li>❌ LOADOUT <span class="highlight">OFF</span></li></ul></div>
+        <div class="rules-card"><h3>🔄 DEKRIT KERAJAAN</h3><ul><li>TIPE ROAM: <span class="highlight">REGULER</span></li><li>MAP WEATHER: <span class="highlight">SIANG</span></li><li>BATAS THROWABLE: <span class="highlight">TIDAK</span></li><li>SUPPLY GADGET: <span class="highlight">TIDAK</span></li><li>FRIENDLY FIRE: <span class="highlight">TIDAK</span></li></ul><p class="highlight">*_KALAU MASIH SALAH DALAM PEMBUATAN ROOM, JELAS ANDA TOLOL [DIS]‼️_*</p></div>
+        <div class="rules-card"><h3>⏱️ HUKUM KERAJAAN</h3><p>BATAS DIS 10 MENIT SETELAH OPR [SELAGI LAWAN RESPON GK DIS] &gt; SAMPE 10 MENIT GK MASUK, TOLERANSI 5MENIT (15MENIT). GK MASUK JUGA = DIS</p><p class="highlight">⚠️ WIN LANGSUNG SEND NOPE DI GB SEBUT DANA/GOPAY, YG SEND DI CPM NGGK BAKAL DI TF (NGGK USAH SPAM). TAG ADMIN 1X, TAG 2X CUT 500P‼️</p><p class="highlight">⚠️ KETAHUAN NIPU 7-0? HANGUS (RESIKO TANGGUNG SENDIRI)</p></div>
+        <div class="rules-card"><h3>👑 ANAK BUAH & PET</h3><p><span class="badge">ONLY</span> KARAKTER : <strong>ALOK - HAYATO - CAROLINE - KELLY</strong></p><p>NOTE : SKIL AKTIF WAJIB ALOK. TIDAK PUNYA ALOK? TIDAK USAH PAKAI SKIL AKTIF</p><p>NOTE: JIKA KARAKTER SALAH DAN BELUM DMG, RM TANPA DRAMA</p><hr><p><strong>PET YANG DIHALALKAN</strong><br>CONTOH : SHIBA - PANTHER - ROBO - KITTY</p><p>⚠️ NO PET (PANTHER, FALCO, KITTY BOLEH)</p></div>
+        <div class="rules-card"><h3>🚫 LARANGAN RAJA</h3><ul><li>⚠️ NO SC REGE CITT, MAGIC BULLET</li><li>⚠️ HS 6X REC FULL MERAH = DIS</li><li>⚠️ NO USP (KALO DMG DISS) KECUALI AFK</li><li>✅ END ANIMASI AMAN</li><li>⚠️ NO TINJU (KENOK BOLEH)</li><li>⚠️ NO LOADOUT</li><li>⚠️ NO SEPATU LOCAT + TERBANG</li><li>⚠️ NO CHAR CEWE</li><li>⚠️ NO BUNDLE BALAP, BENCONG</li><li>⚠️ NO GLOWAL MINI</li><li>⚠️ NO BAWAH KOLONG CT</li><li>⚠️ NO ATAP/LANTAI 2 (KECUALI TEMPAT TENGAH MILL, KONTAINER, NAIK BAN BOLEH ASAL GA KE ATAP/LT2) — RULES OFF JIKA WIN LT2/ATAP — TANGGA BOLEH ASAL TIDAK SAMPAI L2</li><li>⚠️ 00 DILARANG BUY GLOWAL, APALAGI MEMAKAI</li></ul></div>
+        <div class="rules-card"><h3>🗺️ ZONA & KEPENTAL</h3><p><span class="highlight">11/22 = GA BOLEH ZONA ❌</span><br><span class="highlight">33/44 = BOLEH ZONA ✅</span></p><p>⚠️ MASALAH KEPENTAL : RM ASAL BELUM DMG, TANPA DRAMA ‼️</p><p>LANGGAR = DISS NO DRAMA</p></div>
+        <div class="rules-card"><h3>📜 HIBAH RAJA</h3><p>• JIKA ADA YANG MELANGGAR ATURAN, SEGERA SS RECORD/REPLAY YANG JELAS!! TANPA BUKTI = HOAXX!!<br>KELEBIHAN NI REF HANGUS</p><p style="margin-top: 10px;">✅ ALL SKIN SG</p><p>⚠️ BATAS RM 2×</p></div>
+
+        <div class="footer-royal">👑 METZZ ADMIN FT • KERAJAAN RULES • NO TOLERANSI 👑<br>*TF LEBIH ANGGAP SEDEKAH AJA*</div>
+    </div>
+</div>
+
+<script>
+    // fungsi copy untuk payment
+    function copyText(angka) {
+        navigator.clipboard.writeText(angka).then(() => {
+            alert("✅ Nomor DANA tersalin: " + angka);
+        }).catch(() => {
+            alert("Gagal salin, tapi nomor: " + angka);
+        });
+    }
+
+    // download QR
+    const downloadBtn = document.getElementById('downloadQrBtn');
+    const qrImg = document.getElementById('qrImage');
+    if(downloadBtn) {
+        function downloadQR() {
+            const imgSrc = qrImg ? qrImg.src : '';
+            if (!imgSrc || imgSrc === '' || (qrImg && qrImg.naturalWidth === 0)) {
+                alert("❌ Gambar QR tidak ditemukan!\nPastikan file 'buyerrefz.jpg' ada di folder yang sama.");
+                return;
+            }
+            const link = document.createElement('a');
+            link.href = imgSrc;
+            link.download = 'METZZ_DANA_QR.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            alert("✅ QR sedang di download...");
+        }
+        downloadBtn.addEventListener('click', downloadQR);
+    }
+
+    // TAB SWITCH
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab');
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            contents.forEach(c => c.classList.remove('active-tab'));
+            document.getElementById(target).classList.add('active-tab');
+        });
+    });
+</script>
+</body>
+</html>
